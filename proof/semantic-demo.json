@@ -1,0 +1,278 @@
+[
+  {
+    "scenario": "mixed units + equivalent retry + correction",
+    "result": {
+      "decision": "READY",
+      "retries": 1,
+      "corrections": 1,
+      "balances": {
+        "BOLT": "6",
+        "WASHER": "0"
+      },
+      "journal": [
+        {
+          "id": "A",
+          "sku": "BOLT",
+          "sequence": 1,
+          "direction": "receipt",
+          "each": "12",
+          "replaces": null,
+          "balance": "12"
+        },
+        {
+          "id": "C",
+          "sku": "BOLT",
+          "sequence": 2,
+          "direction": "issue",
+          "each": "6",
+          "replaces": "B",
+          "balance": "6"
+        }
+      ]
+    }
+  },
+  {
+    "scenario": "per-SKU case sizes",
+    "result": {
+      "decision": "READY",
+      "retries": 0,
+      "corrections": 0,
+      "balances": {
+        "BOLT": "6",
+        "WASHER": "4"
+      },
+      "journal": [
+        {
+          "id": "A",
+          "sku": "BOLT",
+          "sequence": 1,
+          "direction": "receipt",
+          "each": "6",
+          "replaces": null,
+          "balance": "6"
+        },
+        {
+          "id": "B",
+          "sku": "WASHER",
+          "sequence": 1,
+          "direction": "receipt",
+          "each": "4",
+          "replaces": null,
+          "balance": "4"
+        }
+      ]
+    }
+  },
+  {
+    "scenario": "fractional individual count",
+    "result": {
+      "decision": "HOLD",
+      "rule": "IR-1",
+      "reason": "row 1: quantity is not a positive integral item count within the supported bound"
+    }
+  },
+  {
+    "scenario": "floating number forbidden",
+    "result": {
+      "decision": "HOLD",
+      "rule": "IR-1",
+      "reason": "row 1: invalid SKU, direction, unit or decimal quantity"
+    }
+  },
+  {
+    "scenario": "conflicting same ID",
+    "result": {
+      "decision": "HOLD",
+      "rule": "IR-2",
+      "reason": "conflicting event ID A"
+    }
+  },
+  {
+    "scenario": "same quantity new identity counts twice",
+    "result": {
+      "decision": "READY",
+      "retries": 0,
+      "corrections": 0,
+      "balances": {
+        "BOLT": "24",
+        "WASHER": "0"
+      },
+      "journal": [
+        {
+          "id": "A",
+          "sku": "BOLT",
+          "sequence": 1,
+          "direction": "receipt",
+          "each": "12",
+          "replaces": null,
+          "balance": "12"
+        },
+        {
+          "id": "D",
+          "sku": "BOLT",
+          "sequence": 2,
+          "direction": "receipt",
+          "each": "12",
+          "replaces": null,
+          "balance": "24"
+        }
+      ]
+    }
+  },
+  {
+    "scenario": "forward references and chained correction",
+    "result": {
+      "decision": "READY",
+      "retries": 0,
+      "corrections": 2,
+      "balances": {
+        "BOLT": "7",
+        "WASHER": "0"
+      },
+      "journal": [
+        {
+          "id": "A",
+          "sku": "BOLT",
+          "sequence": 1,
+          "direction": "receipt",
+          "each": "12",
+          "replaces": null,
+          "balance": "12"
+        },
+        {
+          "id": "D",
+          "sku": "BOLT",
+          "sequence": 2,
+          "direction": "issue",
+          "each": "5",
+          "replaces": "C",
+          "balance": "7"
+        }
+      ]
+    }
+  },
+  {
+    "scenario": "forked correction",
+    "result": {
+      "decision": "HOLD",
+      "rule": "IR-3",
+      "reason": "forked replacement B"
+    }
+  },
+  {
+    "scenario": "missing predecessor",
+    "result": {
+      "decision": "HOLD",
+      "rule": "IR-3",
+      "reason": "missing or self replacement A"
+    }
+  },
+  {
+    "scenario": "rootless cycle",
+    "result": {
+      "decision": "HOLD",
+      "rule": "IR-3",
+      "reason": "rootless correction cycle"
+    }
+  },
+  {
+    "scenario": "correction cross-SKU contamination",
+    "result": {
+      "decision": "HOLD",
+      "rule": "IR-3",
+      "reason": "replacement crosses movement identity B"
+    }
+  },
+  {
+    "scenario": "ambiguous effective sequence",
+    "result": {
+      "decision": "HOLD",
+      "rule": "IR-3",
+      "reason": "duplicate effective sequence BOLT/1"
+    }
+  },
+  {
+    "scenario": "temporal negative despite final surplus",
+    "result": {
+      "decision": "HOLD",
+      "rule": "IR-4",
+      "reason": "negative chronological balance after A"
+    }
+  },
+  {
+    "scenario": "quarantine entire batch",
+    "result": {
+      "decision": "HOLD",
+      "rule": "IR-4",
+      "reason": "negative chronological balance after A"
+    }
+  },
+  {
+    "scenario": "exact boundary",
+    "result": {
+      "decision": "READY",
+      "retries": 0,
+      "corrections": 0,
+      "balances": {
+        "BOLT": "0",
+        "WASHER": "1"
+      },
+      "journal": [
+        {
+          "id": "A",
+          "sku": "WASHER",
+          "sequence": 1,
+          "direction": "receipt",
+          "each": "1",
+          "replaces": null,
+          "balance": "1"
+        }
+      ]
+    }
+  },
+  {
+    "scenario": "unknown unit",
+    "result": {
+      "decision": "HOLD",
+      "rule": "IR-1",
+      "reason": "row 1: invalid SKU, direction, unit or decimal quantity"
+    }
+  },
+  {
+    "scenario": "noncanonical numeric string",
+    "result": {
+      "decision": "HOLD",
+      "rule": "IR-1",
+      "reason": "row 1: invalid SKU, direction, unit or decimal quantity"
+    }
+  },
+  {
+    "scenario": "quantity overflow",
+    "result": {
+      "decision": "HOLD",
+      "rule": "IR-1",
+      "reason": "row 1: quantity is not a positive integral item count within the supported bound"
+    }
+  },
+  {
+    "scenario": "correction changes direction",
+    "result": {
+      "decision": "HOLD",
+      "rule": "IR-3",
+      "reason": "replacement crosses movement identity B"
+    }
+  },
+  {
+    "scenario": "empty valid ledger",
+    "result": {
+      "decision": "READY",
+      "retries": 0,
+      "corrections": 0,
+      "balances": {
+        "BOLT": "0",
+        "WASHER": "0"
+      },
+      "journal": []
+    }
+  }
+]

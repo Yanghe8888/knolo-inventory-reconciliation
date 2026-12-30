@@ -1,0 +1,31 @@
+✔ mixed units + equivalent retry + correction (2.308448ms)
+✔ per-SKU case sizes (0.347194ms)
+✔ fractional individual count (0.521548ms)
+✔ floating number forbidden (0.176517ms)
+✔ conflicting same ID (0.13224ms)
+✔ same quantity new identity counts twice (0.40407ms)
+✔ forward references and chained correction (0.226773ms)
+✔ forked correction (0.849584ms)
+✔ missing predecessor (1.13139ms)
+✔ rootless cycle (0.451833ms)
+✔ correction cross-SKU contamination (0.200793ms)
+✔ ambiguous effective sequence (0.150548ms)
+✔ temporal negative despite final surplus (0.141674ms)
+✔ quarantine entire batch (0.124398ms)
+✔ exact boundary (0.396469ms)
+✔ unknown unit (0.088714ms)
+✔ noncanonical numeric string (1.18448ms)
+✔ quantity overflow (0.049655ms)
+✔ correction changes direction (0.045889ms)
+✔ empty valid ledger (0.038348ms)
+✔ all permutations of a chain preserve complete READY result (0.295567ms)
+✔ independent integer oracle for 0.001..1.000 cases (24.547338ms)
+✔ very long correction chain does not recurse (12.303197ms)
+ℹ tests 23
+ℹ suites 0
+ℹ pass 23
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 233.115268
